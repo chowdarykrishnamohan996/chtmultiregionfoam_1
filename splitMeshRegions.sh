@@ -1,0 +1,1 @@
+splitMeshRegions -cellZones 'solid_1 solid_2 solid_3 solid_4 solid_5 solid_6 solid_7 solid_8 solid_9 solid_10 fluid' -overwrite -noFields

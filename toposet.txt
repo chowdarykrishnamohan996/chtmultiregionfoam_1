@@ -1,0 +1,339 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      topoSetDict;
+}
+
+actions
+(
+    // 1. Your existing action: select cells inside the STL into 'pcbCells'
+    {
+        name    capacitor_1;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/test2_0.obj"; // Double-check exact filename
+            outsidePoints ((0.2 0.08 0.025));
+            includeCut      false;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+    }
+
+    // 2. Convert 'obj' set into a permanent cellZone named 'solid'
+    {
+        name    solid_1;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set capacitor_1;
+        }
+    }
+
+    {
+        name    capacitor_2;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/test2_10.obj"; // Double-check exact filename
+            outsidePoints ((0.2 0.08 0.025));
+            includeCut      false;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+    }
+
+    // 2. Convert 'obj' set into a permanent cellZone named 'solid'
+    {
+        name    solid_2;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set capacitor_2;
+        }
+    }
+
+    {
+        name    capacitor_3;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/test2_14.obj"; // Double-check exact filename
+            outsidePoints ((0.2 0.08 0.025));
+            includeCut      false;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+    }
+
+    // 2. Convert 'obj' set into a permanent cellZone named 'solid'
+    {
+        name    solid_3;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set capacitor_3;
+        }
+    }
+
+    {
+        name    pcb;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/test2_16.obj"; // Double-check exact filename
+            outsidePoints ((0.2 0.08 0.025));
+            includeCut      false;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+    }
+
+    // 2. Convert 'obj' set into a permanent cellZone named 'solid'
+    {
+        name    solid_4;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set pcb;
+        }
+    }
+    {
+        name    esp32;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/test2_3.obj"; // Double-check exact filename
+            outsidePoints ((0.2 0.08 0.025));
+            includeCut      false;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+    }
+
+    // 2. Convert 'obj' set into a permanent cellZone named 'solid'
+    {
+        name    solid_5;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set esp32;
+        }
+    }
+
+    {
+        name    resistor_1;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/test2_13.obj"; // Double-check exact filename
+            outsidePoints ((0.2 0.08 0.025));
+            includeCut      false;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+    }
+
+    // 2. Convert 'obj' set into a permanent cellZone named 'solid'
+    {
+        name    solid_6;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set resistor_1;
+        }
+    }
+    {
+        name    resistor_2;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/test2_5.obj"; // Double-check exact filename
+            outsidePoints ((0.2 0.08 0.025));
+            includeCut      false;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+    }
+
+    // 2. Convert 'obj' set into a permanent cellZone named 'solid'
+    {
+        name    solid_7;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set resistor_2;
+        }
+    }
+    {
+        name    resistor_2;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/test2_9.obj"; // Double-check exact filename
+            outsidePoints ((0.2 0.08 0.025));
+            includeCut      false;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+    }
+
+    // 2. Convert 'obj' set into a permanent cellZone named 'solid'
+    {
+        name    solid_8;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set resistor_3;
+        }
+    }
+    {
+        name    resistor_4;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/test2_6.obj"; // Double-check exact filename
+            outsidePoints ((0.2 0.08 0.025));
+            includeCut      false;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+    }
+
+    // 2. Convert 'obj' set into a permanent cellZone named 'solid'
+    {
+        name    solid_9;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set resistor_4;
+        }
+    }
+    {
+        name    capacitor_4;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/test2_7.obj"; // Double-check exact filename
+            outsidePoints ((0.2 0.08 0.025));
+            includeCut      false;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+    }
+
+    // 2. Convert 'obj' set into a permanent cellZone named 'solid'
+    {
+        name    solid_10;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set capacitor_4;
+        }
+    }
+
+
+
+
+    // 3. Create 'fluidCells' set by grabbing 'pcbCells' and inverting the selection
+    {
+        name    fluidCells;
+        type    cellSet;
+        action  new;
+        source  cellToCell;
+        sourceInfo
+        {
+            set pcbCells;
+        }
+    }
+    {
+        name    fluidCells;
+        type    cellSet;
+        action  invert;
+    }
+
+    // 4. Convert 'fluidCells' set into a permanent cellZone named 'fluid'
+    {
+        name    fluid;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set fluidCells;
+        }
+    }
+);
