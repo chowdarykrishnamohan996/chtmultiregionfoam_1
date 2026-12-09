@@ -1,0 +1,50 @@
+FoamFile
+{
+ version 2.0;
+ format ascii;
+ class dictionary;
+ object controlDict;
+}
+application  chtMultiRegionFoam;
+
+startFrom startTime;
+
+startTime 0;
+
+stopAt endTime;
+
+endTime 120;
+
+deltaT 0.01;
+
+writeControl timeStep;
+
+// Change adjustTimeStep to yes as this dynamically adjusts  deltaT
+adjustTimeStep  yes;
+
+// Set your target maximum Courant number
+maxCo           1.0;
+
+// Set maximum domain Di number if running pure diffusion or solid heat conduction
+maxDi           1.0;
+
+// Set maximum allowed time step size (optional upper limit cap)
+maxDeltaT       3.0;
+
+maxAlphaCo      1.5;
+
+writeControl runTime; // Use timeStep if you want to write at every step but generally use runTime so we write to disk based on interval to the disk
+
+writeInterval 1;
+
+writeFormat ascii;
+
+writePrecision 6;
+
+writeCompression off;
+
+timeFormat general;
+
+timePrecision 6;
+
+runTimeModifiable true;

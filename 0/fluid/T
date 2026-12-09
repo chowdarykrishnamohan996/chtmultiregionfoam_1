@@ -1,0 +1,101 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      T;
+    location    "0/fluid";
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 300;
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform 300;
+    }
+
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 300;
+        value           uniform 300;
+    }
+
+
+    "fluid_to_solid_1.*"
+    {
+        type            compressible::turbulentTemperatureCoupledBaffleMixed;
+        Tnbr            T;
+        mapRegion       solid_1;
+        myRegion        fluid;
+        kappaMethod     fluidThermo;
+        value           uniform 300;
+    }
+
+    "fluid_to_solid_2.*"
+    {
+        type            compressible::turbulentTemperatureCoupledBaffleMixed;
+        Tnbr            T;
+        mapRegion       solid_2;
+        myRegion        fluid;
+        kappaMethod     fluidThermo;
+        value           uniform 300;
+    }
+
+    "fluid_to_solid_3.*"
+    {
+        type            compressible::turbulentTemperatureCoupledBaffleMixed;
+        Tnbr            T;
+        mapRegion       solid_3;
+        myRegion        fluid;
+        kappaMethod     fluidThermo;
+        value           uniform 300;
+    }
+
+    "fluid_to_solid_4.*"
+    {
+        type            compressible::turbulentTemperatureCoupledBaffleMixed;
+        Tnbr            T;
+        mapRegion       solid_4;
+        myRegion        fluid;
+        kappaMethod     fluidThermo;
+        value           uniform 300;
+    }
+
+    "fluid_to_solid_5.*"
+    {
+        type            compressible::turbulentTemperatureCoupledBaffleMixed;
+        Tnbr            T;
+        mapRegion       solid_5;
+        myRegion        fluid;
+        kappaMethod     fluidThermo;
+        value           uniform 300;
+    }
+
+    "fluid_to_solid_6.*"
+    {
+        type            compressible::turbulentTemperatureCoupledBaffleMixed;
+        Tnbr            T;
+        mapRegion       solid_6;
+        myRegion        fluid;
+        kappaMethod     fluidThermo;
+        value           uniform 300;
+    }
+
+    ".*"
+    {
+        type            zeroGradient;
+    }
+}
+// ************************************************************************* //

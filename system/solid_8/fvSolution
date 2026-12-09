@@ -1,0 +1,104 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system/solid_8";
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    p_rgh
+    {
+        solver          GAMG;
+        tolerance       1e-03;
+        relTol          0;
+        smoother        GaussSeidel;
+    }
+
+    p_rghFinal
+    {
+        $p_rgh;
+        tolerance       1e-03;
+        relTol          0;
+    }
+
+    p
+    {
+        $p_rgh;
+    }
+
+    pFinal
+    {
+        $p_rghFinal;
+    }
+
+    // Explicit entries for energy equations to satisfy exact lookup
+    "(h|e|T)"
+    {
+        solver          PBiCGStab;
+        preconditioner  DIC;
+        tolerance       1e-03;
+        relTol          0;
+    }
+
+    "(h|e|T)Final"
+    {
+        solver          PBiCGStab;
+        preconditioner  DIC;
+        tolerance       1e-03;
+        relTol          0;
+    }
+
+    // Remaining transport fields
+    "(U|rho|k|epsilon|omega|radiation)"
+    {
+        solver          PBiCGStab;
+        preconditioner  DIC;
+        tolerance       1e-03;
+        relTol          0;
+    }
+
+    "(U|rho|k|epsilon|omega|radiation)Final"
+    {
+        solver          PBiCGStab;
+        preconditioner  DIC;
+        tolerance       1e-03;
+        relTol          0;
+    }
+}
+
+PIMPLE
+{
+    nOuterCorrectors            3;
+    nCorrectors                 3;
+    nNonOrthogonalCorrectors    1;
+}
+
+PISO
+{
+    nCorrectors                 3;
+    nNonOrthogonalCorrectors    1;
+}
+
+relaxationFactors
+{
+    equations
+    {
+        U                       1;
+        "(h|e|T)"               1;
+        rho                     1;
+        "(k|epsilon|omega)"     1;
+    }
+}
+
+// ************************************************************************* //
+

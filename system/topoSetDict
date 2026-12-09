@@ -1,0 +1,965 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      topoSetDict;
+}
+
+actions
+(
+
+    {
+        name    pcb;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_20.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+    {
+        name    obj1;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_0.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+    {
+        name    obj2;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_1.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+
+    {
+        name    obj3;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_2.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+    {
+        name    obj4;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_3.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+
+    {
+        name    obj5;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_4.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+    {
+        name    obj6;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_5.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+
+    {
+        name    obj7;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_6.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+    {
+        name    obj8;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_7.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+
+    {
+        name    obj9;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_8.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+    {
+        name    obj10;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_9.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+
+    {
+        name    obj11;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_10.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+    {
+        name    obj12;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_11.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+
+    {
+        name    obj13;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_12.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+    {
+        name    obj14;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_13.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+
+    {
+        name    obj15;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_14.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+    {
+        name    obj16;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_15.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+
+    {
+        name    obj17;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_16.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+    {
+        name    obj18;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_17.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+
+    {
+        name    obj19;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_18.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+    {
+        name    obj20;
+        type    cellSet;
+        action  new;
+        source  surfaceToCell;
+        sourceInfo
+        {
+            file "constant/triSurface/batman2_19.obj"; // Double-check exact filename
+            outsidePoints ((0.09 0.09 0.018));
+            includeCut      true;
+            includeInside   true;
+            includeOutside  false;
+            includeBoundary false;
+            curvature -1;
+            nearDistance -1;
+        }
+   }
+
+
+    {
+        name    obj1;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj2;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj3;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj4;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj5;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj6;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj7;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj8;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj9;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj10;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj11;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj12;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj13;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj14;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj15;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj16;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj17;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj18;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj19;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+    {
+        name    obj20;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set pcb; }
+    }
+
+
+
+    // 2. Convert 'obj' set into a permanent cellZone named 'solid'
+    {
+        name    solid_21;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set pcb;
+        }
+    }
+
+    {
+        name    solid_1;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj1;
+        }
+    }
+
+    {
+        name    solid_2;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj2;
+        }
+    }
+
+    {
+        name    solid_3;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj3;
+        }
+    }
+
+    {
+        name    solid_4;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj4;
+        }
+    }
+
+    {
+        name    solid_5;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj5;
+        }
+    }
+    {
+        name    solid_6;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj6;
+        }
+    }
+
+    {
+        name    solid_7;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj7;
+        }
+    }
+
+    {
+        name    solid_8;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj8;
+        }
+    }
+    {
+        name    solid_9;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj9;
+        }
+    }
+
+    {
+        name    solid_10;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj10;
+        }
+    }
+
+    {
+        name    solid_11;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj11;
+        }
+    }
+    {
+        name    solid_12;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj12;
+        }
+    }
+
+    {
+        name    solid_13;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj13;
+        }
+    }
+
+    {
+        name    solid_14;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj14;
+        }
+    }
+    {
+        name    solid_15;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj15;
+        }
+    }
+
+    {
+        name    solid_16;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj16;
+        }
+    }
+
+    {
+        name    solid_17;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj17;
+        }
+    }
+    {
+        name    solid_18;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj18;
+        }
+    }
+
+    {
+        name    solid_19;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj19;
+        }
+    }
+
+    {
+        name    solid_20;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set obj20;
+        }
+    }
+
+    // 1. Select ALL domain cells into a temporary set
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  new;
+        source  boxToCell;
+        sourceInfo
+        {
+            box (-0.3 -0.2 -0.01) (0.3 0.2 0.05); // Bounding box encompassing full domain
+        }
+    }
+
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_1; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_2; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_3; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_4; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_5; }
+    }
+
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_6; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_7; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_8; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_9; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_10; }
+    }
+
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_11; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_12; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_13; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_14; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_15; }
+    }
+
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_16; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_17; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_18; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_19; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_20; }
+    }
+    {
+        name    allMeshCells;
+        type    cellSet;
+        action  delete;
+        source  cellToCell;
+        sourceInfo { set solid_21; }
+    }
+
+    // 3. Convert fluidCells into fluid cellZone
+    {
+        name    fluid;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        sourceInfo
+        {
+            set allMeshCells;
+        }
+    }
+
+);

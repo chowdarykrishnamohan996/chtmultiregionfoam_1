@@ -1,0 +1,38 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      T;
+    location    "0/solid_12";
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 300;
+
+boundaryField
+{
+    // The patch created during snappyHexMesh refinement
+    easy
+    {
+        type            zeroGradient;
+    }
+
+    // Coupled thermal interface linking solid region to fluid region
+    "solid_to_.*"
+    {
+        type            compressible::turbulentTemperatureCoupledBaffleMixed;
+        Tnbr            T;
+        mapRegion       fluid;
+        myRegion        solid_12;
+        kappaMethod     solidThermo;
+        value           uniform 300;
+    }
+
+    // Catch-all for any unlisted outer solid wall faces
+    ".*"
+    {
+        type            zeroGradient;
+    }
+}
+

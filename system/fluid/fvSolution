@@ -1,0 +1,190 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system/fluid";
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    p_rgh
+    {
+        solver          GAMG;
+        tolerance       1e-3;
+        relTol          0.05;
+        smoother        GaussSeidel;
+    }
+
+    p_rghFinal
+    {
+        $p_rgh;
+        tolerance       1e-3;
+        relTol          0.05;
+    }
+
+    p
+    {
+        $p_rgh;
+    }
+
+    pFinal
+    {
+        $p_rghFinal;
+    }
+
+    U
+    {
+        solver          smoothSolver;
+        smoother        GaussSeidel;
+        tolerance       1e-3;
+        relTol          0.05;
+    }
+
+    UFinal
+    {
+        $U;
+        tolerance       1e-3;
+        relTol          0.05;
+    }
+
+    h
+    {
+        solver          smoothSolver;
+        smoother        GaussSeidel;
+        preconditioner  DIC;
+        tolerance       1e-3;
+        relTol          0.05;
+    }
+
+    hFinal
+    {
+        $h;
+        tolerance       1e-3;
+        relTol          0.05;
+    }
+
+    e
+    {
+        $h;
+    }
+
+    eFinal
+    {
+        $hFinal;
+    }
+
+    T
+    {
+        $h;
+    }
+
+    TFinal
+    {
+        $hFinal;
+    }
+
+    rho
+    {
+        $h;
+    }
+
+    rhoFinal
+    {
+        $hFinal;
+    }
+
+    k
+    {
+        $h;
+    }
+
+    kFinal
+    {
+        $hFinal;
+    }
+
+    epsilon
+    {
+        $h;
+    }
+
+    epsilonFinal
+    {
+        $hFinal;
+    }
+
+    omega
+    {
+        $h;
+    }
+
+    omegaFinal
+    {
+        $hFinal;
+    }
+
+    radiation
+    {
+        $h;
+    }
+
+    radiationFinal
+    {
+        $hFinal;
+    }
+
+    G
+    {
+        $h;
+    }
+
+    GFinal
+    {
+        $hFinal;
+    }
+
+    IDefault
+    {
+        $h;
+    }
+
+    IDefaultFinal
+    {
+        $hFinal;
+    }
+}
+
+PIMPLE
+{
+    nOuterCorrectors            2;
+    nCorrectors                 3;
+    nNonOrthogonalCorrectors    1;
+}
+
+PISO
+{
+    nCorrectors                 2;
+    nNonOrthogonalCorrectors    1;
+}
+
+relaxationFactors
+{
+    equations
+    {
+        U                       1;
+        "h|e|T"                 1;
+        rho                     1;
+        "k|epsilon|omega"       1;
+    }
+}
+
+// ************************************************************************* //

@@ -1,0 +1,70 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  14                                    |
+|   \\  /    A nd           | Web:      www.openfoam.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system/fluid";
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+ddtSchemes
+{
+    default         Euler;              // Transient: Euler or backward (2nd order)
+    // default      steadyState;        // Use steadyState for chtMultiRegionSimpleFoam
+}
+
+gradSchemes
+{
+    default         Gauss linear;
+    grad(U)         cellLimited Gauss linear 1;     // Prevents velocity overshoot near mesh jumps
+    grad(h)         cellLimited Gauss linear 1;     // Keeps enthalpy bounded across boundary layers
+    grad(e)         cellLimited Gauss linear 1;
+}
+
+divSchemes
+{
+    default         none;
+
+    // Velocity & Advection
+    div(phi,U)      bounded Gauss linearUpwind grad(U); // Bounded 2nd-order accuracy for velocity
+    
+    // Thermal Enthalpy / Internal Energy Advection
+    div(phi,h)      bounded Gauss linearUpwind grad(h);
+    div(phi,e)      bounded Gauss linearUpwind grad(e);
+    div(phid,p)     Gauss linear;
+    div(phi,K)      Gauss linear;
+
+    // Turbulence Field Advection (1st-order bounded for robustness)
+    div(phi,k)      Gauss upwind;
+    div(phi,omega)  Gauss upwind;
+    div(phi,epsilon) Gauss upwind;
+
+    // Viscous & Stress Tensor Divergence
+    div(((rho*nuEff)*dev2(T(grad(U))))) Gauss linear;
+}
+
+laplacianSchemes
+{
+    // Corrected surface normal gradient accounts for non-orthogonal mesh cells
+    default         Gauss linear corrected;
+}
+
+interpolationSchemes
+{
+    default         linear;
+}
+
+snGradSchemes
+{
+    default         corrected;          // Matches non-orthogonal corrector in laplacianSchemes
+}
+
+// ************************************************************************* //
