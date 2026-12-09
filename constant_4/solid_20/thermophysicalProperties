@@ -1,0 +1,43 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant/solid_20";
+    object      thermophysicalProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+thermoType
+{
+    type            heSolidThermo;
+    mixture         pureMixture;
+    transport       constIsoSolid;
+    thermo          eConst;
+    specie          specie;
+    equationOfState rhoConst;
+    energy          sensibleInternalEnergy;
+}
+
+
+mixture
+{
+    specie
+    {
+        molWeight       233.2;    // Molecular weight (e.g., 28.085 for Silicon, 63.54 for Copper)
+    }
+    transport
+    {
+        kappa           2.50;    // Thermal conductivity [W/(m*K)]
+    }
+    thermodynamics
+    {
+        Hf              0;
+        Cv              520;   // Specific heat capacity [J/(kg*K)]
+    }
+    equationOfState
+    {
+        rho             4800;   // Density [kg/m^3]
+    }
+}
