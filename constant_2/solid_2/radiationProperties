@@ -1,0 +1,10 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant/solid_2";
+    object      radiationProperties;
+}
+
+radiation       off; // Set to "on" if modeling high-temperature thermal radiation
